@@ -1,6 +1,6 @@
-docker build -t rohitsinghcbr/multi-client:latest -t rohitsinghcbr/multi-client:$SHA -f ./client/Dockerfile .client
-docker build -t rohitsinghcbr/multi-server:latest -t rohitsinghcbr/multi-server:$SHA -f ./server/Dockerfile .server
-docker build -t rohitsinghcbr/multi-worker:latest -t rohitsinghcbr/multi-worker:$SHA -f ./worker/Dockerfile .worker
+docker build -t rohitsinghcbr/multi-client:latest -t rohitsinghcbr/multi-client:$SHA -f ./client/Dockerfile ./client
+docker build -t rohitsinghcbr/multi-server:latest -t rohitsinghcbr/multi-server:$SHA -f ./server/Dockerfile ./server
+docker build -t rohitsinghcbr/multi-worker:latest -t rohitsinghcbr/multi-worker:$SHA -f ./worker/Dockerfile ./worker
 docker push rohitsinghcbr/multi-client:latest
 docker push rohitsinghcbr/multi-server:latest
 docker push rohitsinghcbr/multi-worker:latest
