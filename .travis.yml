@@ -1,4 +1,8 @@
 sudo: required
+env:
+  global:
+     - SHA=$(git rev-parse HEAD)
+     - CLOUDSDK_CORE_DISABLE_PROMPTS=1
 services:
   - docker
 before_install:
@@ -7,3 +11,18 @@ before_install:
   - source $HOME/google-cloud-sdk/path.bash.inc
   - gcloud components update kubectl
   - gcloud auth activate-service-account --key-file service-account.json
+  - gcloud config set project mulit-k8s-274014
+  - gcloud config set compute/zone europe-west3-a
+  - gcloud container clusters get-credentials multi-cluster
+  - echo "$DOCKER_PASSWORD" | docker login -u "$DOCKER_USERNAME" --password-stdin
+  - docker build -t rohitsinghcbr/react-test -f ./client/Dockerfile.dev ./client
+
+script:
+  - docker run rohitsinghcbr/react-test npm run test -- --coverage
+
+deploy:
+  provider: script
+  script: bash ./deploy.sh
+  on:
+    branch: master
+
